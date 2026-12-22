@@ -1,0 +1,233 @@
+providers:
+  anthropic:
+    serverSideFallback: false
+symbolPreset: nerd
+theme:
+  dark: dark-tokyo-night
+  light: dark-tokyo-night
+setupVersion: 3
+modelRoles:
+  slow: anthropic/claude-opus-5-6:xhigh
+  smol: anthropic/claude-opus-5-6:xhigh
+  task: anthropic/claude-opus-5-6:xhigh
+  tiny: anthropic/claude-opus-5-6:xhigh
+  vision: anthropic/claude-opus-5-6:xhigh
+  judge: anthropic/claude-opus-5-6:xhigh
+  advisor: anthropic/claude-opus-5-6:xhigh
+  plan: anthropic/claude-opus-5-6:xhigh
+  commit: anthropic/claude-opus-5-6:xhigh
+  memory: anthropic/claude-opus-5-6:xhigh
+  speech: local/phonon-31m
+  dictation: local/fluid-speech-pro
+  web: web/exa
+  default: anthropic/claude-opus-5-6:xhigh
+power:
+  sleepPrevention: system
+compaction:
+  thresholdPercent: 60
+  methodOrder:
+    - snapcompact
+dev:
+  autoqaConsent: denied
+  autoqa: false
+edit:
+  mode: hashline
+lsp:
+  formatOnWrite: false
+speechgen:
+  enabled: true
+generate_image:
+  enabled: true
+computer:
+  enabled: true
+github:
+  enabled: true
+security:
+  enabled: true
+browser:
+  relay: true
+bash:
+  patterns:
+    - match: git stash
+      approval: deny
+    - match: git stash -*
+      approval: deny
+    - match: git stash push*
+      approval: deny
+    - match: git stash save*
+      approval: deny
+    - match: git stash pop*
+      approval: deny
+    - match: git stash apply*
+      approval: deny
+    - match: git stash drop*
+      approval: deny
+    - match: git stash clear*
+      approval: deny
+    - match: git stash branch*
+      approval: deny
+    - match: git stash store*
+      approval: deny
+    - match: git -* stash
+      approval: deny
+    - match: git -* stash -*
+      approval: deny
+    - match: git -* stash push*
+      approval: deny
+    - match: git -* stash save*
+      approval: deny
+    - match: git -* stash pop*
+      approval: deny
+    - match: git -* stash apply*
+      approval: deny
+    - match: git -* stash drop*
+      approval: deny
+    - match: git -* stash clear*
+      approval: deny
+    - match: git -* stash branch*
+      approval: deny
+    - match: git -* stash store*
+      approval: deny
+    - match: git push*--no-verify*
+      approval: deny
+    - match: git -* push*--no-verify*
+      approval: deny
+    - match: aws *get-secret-value*
+      approval: deny
+    - match: aws *--with-decryption*
+      approval: deny
+    - match: aws *configure export-credentials*
+      approval: deny
+task:
+  enableLsp: true
+  prewalk: false
+  agentPrewalk: {}
+  agentAdvisor: {}
+  maxRecursionDepth: 1
+  maxConcurrency: 6
+  agentModelOverrides:
+    task: anthropic/claude-opus-5-6:xhigh
+    scout: anthropic/claude-opus-5-6:xhigh
+    sonic: anthropic/claude-opus-5-6:xhigh
+    reviewer: anthropic/claude-opus-5-6:xhigh
+    security-reviewer: anthropic/claude-opus-5-6:xhigh
+  showResolvedModelBadge: true
+prewalk:
+  enabled: false
+advisor:
+  enabled: false
+contextPromotion:
+  enabled: false
+title:
+  generator: fork
+ttsr:
+  judge: "off"
+find:
+  enabled: "off"
+readLineNumbers: true
+contextFiles:
+  extra:
+    - AGENTS.local.md
+read:
+  renderMarkdown: true
+tools:
+  outputMaxColumns: 4096
+autolearn:
+  enabled: false
+memory:
+  backend: "off"
+snapcompact:
+  toolResults: false
+steeringMode: one-at-a-time
+interruptMode: immediate
+error:
+  notify: "on"
+stt:
+  enabled: true
+features:
+  unexpectedStopDetection: mechanical
+statusLine:
+  preset: custom
+  sessionAccent: false
+  transparent: false
+  compactThinkingLevel: false
+  leftSegments:
+    - pi
+    - vim
+    - model
+    - mode
+    - collab
+    - stream
+    - path
+    - git
+    - pr
+    - context_pct
+    - status
+    - cost
+  rightSegments:
+    - session_name
+  segmentOptions:
+    model:
+      showThinkingLevel: true
+    path:
+      abbreviate: true
+      maxLength: 40
+      stripWorkPrefix: true
+    git:
+      showBranch: true
+      showStaged: true
+      showUnstaged: true
+      showUntracked: true
+  showHookStatus: false
+terminal:
+  showProgress: false
+tui:
+  textSizing: true
+  tight: false
+  completeScrollback: true
+composer:
+  shape: claude
+  tokenRate: true
+retry:
+  maxRetries: 10
+  modelFallback: false
+  usageAwareFallback: false
+  fallbackChains:
+    default: []
+    slow: []
+    smol: []
+    task: []
+    vision: []
+    advisor: []
+    plan: []
+    commit: []
+    web: []
+    judge: []
+    memory: []
+    tiny: []
+    image: []
+    speech: []
+    dictation: []
+externalThinking: false
+spelling:
+  autocorrect: false
+  typoDetection: false
+extendedContext: true
+enabledProviders: []
+enabledModels: []
+disabledProviders: []
+claudeResets:
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+magicKeywords:
+  orchestrate: false
+  workflow: false
+exa:
+  searchDelayMs: 100
+plan:
+  autosave: true
+  autosaveDir: ~/.omp/agent/plans
+update:
+  auto: false
+omitThinking: false
+defaultThinkingLevel: xhigh

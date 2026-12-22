@@ -1,0 +1,8 @@
+#!/bin/bash
+# git writes one line for each branch: <local name> <local commit> <remote name> <commit the remote has>
+check="$(git rev-parse --show-toplevel)/scripts/check-public.sh"
+while read -r _ new _ old; do
+	case $new in *[!0]*) ;; *) continue ;; esac # a branch is being deleted: nothing is published
+	if git cat-file -e "$old" 2>/dev/null; then commits=$old..$new; else commits=$new; fi
+	/bin/bash "$check" "$commits" || exit 1
+done
